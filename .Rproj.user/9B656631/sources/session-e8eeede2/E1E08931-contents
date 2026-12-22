@@ -14,8 +14,12 @@ setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
 
 
 ## carregar tabela
-tabela_landuse = read.csv("tabela_completa.csv", sep = ";") %>% 
-  dplyr::mutate(
+
+tabela_landuse = read.csv("tabela_final.csv", sep = ";")
+  
+names(tabela_landuse)
+
+dplyr::mutate(
     latitude = as.numeric(gsub(",", ".",latitude)),
     longitude = as.numeric(gsub(",", ".",longitude))) %>% 
   dplyr::distinct(latitude, longitude, .keep_all = T) 

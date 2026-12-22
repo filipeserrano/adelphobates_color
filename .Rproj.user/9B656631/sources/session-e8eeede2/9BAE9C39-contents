@@ -15,7 +15,7 @@ library(geobr)
 setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
 
 ## carregar tabela
-tabela_landuse = read.csv("tabela_completa.csv", sep = ";") %>% 
+tabela_landuse = read.csv("tabela_final.csv", sep = ";") %>% 
   dplyr::mutate(
     morfotipo = trimws(morfotipo),
     latitude = as.numeric(gsub(",", ".",latitude)),
